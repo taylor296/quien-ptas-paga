@@ -86,13 +86,13 @@ export default function Ruleta() {
   }
 
   return (
-    <div className="flex w-full max-w-4xl flex-col items-center gap-10 md:flex-row md:items-start md:justify-center">
+    <div className="flex w-full max-w-5xl flex-col items-center gap-8 sm:gap-10 lg:flex-row lg:items-start lg:justify-center">
       {/* Ruleta */}
-      <div className="flex flex-col items-center gap-6">
-        <div className="relative h-80 w-80">
+      <div className="flex w-full flex-col items-center gap-5 sm:gap-6 lg:w-auto">
+        <div className="relative aspect-square w-full max-w-[min(85vw,22rem)] sm:max-w-md lg:w-[28rem] lg:max-w-none">
           {/* Flecha */}
           <div className="absolute left-1/2 -top-3 z-10 -translate-x-1/2">
-            <div className="h-0 w-0 border-x-[14px] border-t-[26px] border-x-transparent border-t-white drop-shadow-lg" />
+            <div className="h-0 w-0 border-x-[12px] border-t-[22px] sm:border-x-[14px] sm:border-t-[26px] border-x-transparent border-t-white drop-shadow-lg" />
           </div>
 
           <svg
@@ -152,14 +152,14 @@ export default function Ruleta() {
         <button
           onClick={girar}
           disabled={girando || nombres.length < 2}
-          className="rounded-full bg-yellow-400 px-10 py-4 text-xl font-black uppercase tracking-wide text-gray-900 shadow-lg transition hover:scale-105 hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
+          className="rounded-full bg-yellow-400 px-8 py-3 text-lg font-black sm:px-10 sm:py-4 sm:text-xl uppercase tracking-wide text-gray-900 shadow-lg transition hover:scale-105 hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
         >
           {girando ? "Girando..." : "¡Girar!"}
         </button>
 
-        <div className="h-16 text-center">
+        <div className="min-h-16 w-full max-w-md px-2 text-center">
           {ganador && (
-            <p className="animate-bounce text-3xl font-black">
+            <p className="animate-bounce break-words text-2xl font-black sm:text-3xl">
               💸 Paga <span className="text-yellow-400">{ganador}</span>
             </p>
           )}
@@ -170,7 +170,7 @@ export default function Ruleta() {
       </div>
 
       {/* Lista de nombres */}
-      <div className="w-full max-w-sm rounded-2xl bg-gray-800/60 p-6 shadow-xl">
+      <div className="w-full max-w-md rounded-2xl bg-gray-800/60 p-4 shadow-xl sm:p-6 lg:max-w-sm">
         <h2 className="mb-4 text-xl font-bold">Participantes</h2>
         <form onSubmit={anadir} className="mb-4 flex gap-2">
           <input
@@ -179,7 +179,7 @@ export default function Ruleta() {
             placeholder="Escribe un nombre"
             maxLength={30}
             disabled={girando}
-            className="min-w-0 flex-1 rounded-lg bg-gray-900 px-4 py-2 outline-none ring-yellow-400 focus:ring-2"
+            className="min-w-0 flex-1 rounded-lg bg-gray-900 px-3 py-2 text-base outline-none sm:px-4 ring-yellow-400 focus:ring-2"
           />
           <button
             type="submit"
@@ -193,24 +193,24 @@ export default function Ruleta() {
         {nombres.length === 0 ? (
           <p className="text-sm text-gray-400">Todavía no hay nadie.</p>
         ) : (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex max-h-80 flex-col gap-2 overflow-y-auto pr-1 lg:max-h-[26rem]">
             {nombres.map((n, i) => (
               <li
                 key={n}
                 className="flex items-center justify-between rounded-lg bg-gray-900 px-4 py-2"
               >
-                <span className="flex items-center gap-3">
+                <span className="flex min-w-0 items-center gap-3">
                   <span
-                    className="h-3 w-3 rounded-full"
+                    className="h-3 w-3 shrink-0 rounded-full"
                     style={{ background: colorDe(i, nombres.length) }}
                   />
-                  {n}
+                  <span className="truncate">{n}</span>
                 </span>
                 <button
                   onClick={() => quitar(i)}
                   disabled={girando}
                   aria-label={`Quitar ${n}`}
-                  className="text-gray-400 hover:text-red-400 disabled:opacity-40"
+                  className="ml-2 shrink-0 p-1 text-gray-400 hover:text-red-400 disabled:opacity-40"
                 >
                   ✕
                 </button>
